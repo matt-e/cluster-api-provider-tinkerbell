@@ -74,3 +74,8 @@ require (
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
+
+// Tinkerbell's API with Rufio's VirtualMediaAction.keepInsertedMedia
+// (matt-e/tinkerbell, branch virtual-media-keep-inserted), until upstream
+// releases it.
+replace github.com/tinkerbell/tinkerbell/api => github.com/matt-e/tinkerbell/api v0.0.0-20261211092021-0ed46d049dff

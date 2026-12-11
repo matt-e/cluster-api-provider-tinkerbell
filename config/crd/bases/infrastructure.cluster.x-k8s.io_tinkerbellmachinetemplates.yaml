@@ -86,8 +86,11 @@ spec:
                                         as the first boot device on the Machine.
                                       properties:
                                         device:
-                                          description: Device is the name of the device
-                                            to set as the first boot device.
+                                          description: |-
+                                            Device is the name of the device to set as the first boot device: a bmclib boot device, such as pxe,
+                                            disk, cdrom, usb, usb_cdrom, uefi_http or bios. To boot virtual media, use the device the BMC
+                                            presents it as, for example usb_cdrom on some Supermicro, usb on NVIDIA's OpenBMC (GB200) and cdrom
+                                            where it is an optical device.
                                           type: string
                                         efiBoot:
                                           description: EFIBoot indicates whether the
@@ -276,6 +279,15 @@ spec:
                                       description: VirtualMediaAction represents a
                                         baseboard management virtual media insert/eject.
                                       properties:
+                                        keepInsertedMedia:
+                                          description: |-
+                                            KeepInsertedMedia, when true, inserts mediaURL into the first virtual media slot of the kind
+                                            that holds no media, and ejects nothing. By default, inserting ejects every slot of the kind
+                                            first, which on a BMC whose slots each list several kinds (for example CD and USBStick) also
+                                            ejects media of another kind. Use it to attach several images at once, after a Task that
+                                            ejects them (mediaURL empty). The Task fails if no slot of the kind is free. It has no effect
+                                            when mediaURL is empty: an eject still ejects every slot of the kind.
+                                          type: boolean
                                         kind:
                                           description: Kind represents the kind of
                                             virtual media.
@@ -306,8 +318,11 @@ spec:
                                         as the first boot device on the Machine.
                                       properties:
                                         device:
-                                          description: Device is the name of the device
-                                            to set as the first boot device.
+                                          description: |-
+                                            Device is the name of the device to set as the first boot device: a bmclib boot device, such as pxe,
+                                            disk, cdrom, usb, usb_cdrom, uefi_http or bios. To boot virtual media, use the device the BMC
+                                            presents it as, for example usb_cdrom on some Supermicro, usb on NVIDIA's OpenBMC (GB200) and cdrom
+                                            where it is an optical device.
                                           type: string
                                         efiBoot:
                                           description: EFIBoot indicates whether the
@@ -496,6 +511,15 @@ spec:
                                       description: VirtualMediaAction represents a
                                         baseboard management virtual media insert/eject.
                                       properties:
+                                        keepInsertedMedia:
+                                          description: |-
+                                            KeepInsertedMedia, when true, inserts mediaURL into the first virtual media slot of the kind
+                                            that holds no media, and ejects nothing. By default, inserting ejects every slot of the kind
+                                            first, which on a BMC whose slots each list several kinds (for example CD and USBStick) also
+                                            ejects media of another kind. Use it to attach several images at once, after a Task that
+                                            ejects them (mediaURL empty). The Task fails if no slot of the kind is free. It has no effect
+                                            when mediaURL is empty: an eject still ejects every slot of the kind.
+                                          type: boolean
                                         kind:
                                           description: Kind represents the kind of
                                             virtual media.
